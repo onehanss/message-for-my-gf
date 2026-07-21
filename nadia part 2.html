@@ -1,0 +1,210 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #f8e1e7, #ffe6f0, #ffffff, #f9d5e5);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+}
+
+.section {
+  padding: 60px 20px;
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+/* Password Screen */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: #fff0f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 20px;
+  background: #d63384;
+  color: white;
+  cursor: pointer;
+}
+
+/* Fade-in */
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 18px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+  <h1>This is for Nadia</h1>
+  <p>Enter the password</p>
+  <input type="password" id="passwordInput">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<div id="mainContent" style="display:none;">
+<audio controls autoplay loop>
+    <source src="./reff.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section">
+  <audio autoplay loop>
+    <source src="reff.mp3" type="audio/mpeg">
+</audio>
+  <h1>Nadia✨</h1>
+  <p class="fade"><strong>The strongest women i've ever seen</strong></p>
+
+  <p class="fade"><strong>tbh</strong><br>
+  I loved you before I even understood how deep it was.</p>
+
+  <p class="fade">
+  After i seeing ur repost i think now ur not "okay" but u say u okay about that. Nad jangan pernah ngerasa sendiri ya, kalau pun dunia lagi ga berpihak sama kamu, kamu bakal selalu punya aku dibelakang ku, disaat seluruh dunia lagi nyudutin kamu aku bakal selalu bela kamu dengan batas kemampuanku
+  </p>
+
+  <p class="fade">
+  Aku ngerti kamu udah terbiasa untuk nyimpen semuanya sendiri, tapi berbagi sedikit masalah kamu ke orang lain itu juga termasuk salah satu cara bertahan hidup, kalau kamu takut merasa menjadi beban orang lain, percayalah orang orang yang memang baik sama kamu pasti ingin selalu kamu baik-baik aja termasuk aku. kalau ada masalah entah kecil atau yang besar sekalipun kamu bisa cerita itu, gausah takut aku bakal ngejudge cerita cerita dari kamu, mungkin waktu kamu cerita dengan orang yang kamu percaya kamu ga dapet respon baik, but i swear to god i want to make ur life better. 
+  </p>
+
+  <p class="fade">
+  
+  </p>
+
+  <p class="fade">
+ 
+
+  </p>
+
+  <p class="fade">
+ 
+  </p>
+
+  <p class="fade">
+  i love u just the way you are.
+  </p>
+
+  <p class="fade">
+ 
+  </p>
+
+  <p class="fade">
+  
+  </p>
+
+  <p class="fade">
+  
+  </p>
+
+  <p class="fade">
+  
+
+  <p class="fade"><strong>Be Happy nadd <br>Always yours.</strong></p>
+</div>
+
+</div>
+
+<script>
+function checkPassword() {
+  const password = "29052007";
+  const input = document.getElementById("passwordInput").value;
+  if(input === password){
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  } else {
+    alert("Wrong password ❤️");
+  }
+}
+
+const faders = document.querySelectorAll(".fade");
+const appearOptions = { threshold: 0.2 };
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry => {
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
